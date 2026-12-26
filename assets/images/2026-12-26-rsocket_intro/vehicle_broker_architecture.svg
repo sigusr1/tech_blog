@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="780" viewBox="0 0 760 780" role="img" aria-labelledby="vehicle_broker_architecture-title vehicle_broker_architecture-desc">
+<title id="vehicle_broker_architecture-title">双 Broker 架构：多个端侧 App 各自注册到端侧 Broker，多个云端服务各自注册到云端 Broker，两个 Broker 经一条 RSocket 连接互连</title>
+<desc id="vehicle_broker_architecture-desc">多个端侧 App 各自经本地 RSocket 连到端侧 Broker；多个云端服务各自经 RSocket 连到云端 Broker；端侧 Broker 与云端 Broker 之间的一条 RSocket 长连接是端和云的唯一出口。省略号框表示还有更多实例。</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#000000"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#000000"/></marker>
+</defs>
+<rect x="0" y="0" width="760" height="780" rx="16" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-weight="500">
+
+<rect x="60" y="36" width="180" height="88" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="150" y="72" font-size="24" font-weight="600" fill="#000000" text-anchor="middle">端侧 App</text>
+<text x="150" y="102" font-size="18" fill="#333333" text-anchor="middle">业务进程</text>
+
+<rect x="290" y="36" width="180" height="88" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="380" y="90" font-size="28" font-weight="600" fill="#000000" text-anchor="middle">……</text>
+
+<rect x="520" y="36" width="180" height="88" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="610" y="72" font-size="24" font-weight="600" fill="#000000" text-anchor="middle">端侧 App</text>
+<text x="610" y="102" font-size="18" fill="#333333" text-anchor="middle">业务进程</text>
+
+<line x1="150" y1="124" x2="295" y2="252" stroke="#000000" stroke-width="1.5" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="380" y1="124" x2="380" y2="252" stroke="#000000" stroke-width="1.5" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="610" y1="124" x2="465" y2="252" stroke="#000000" stroke-width="1.5" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<text x="222" y="194" font-size="16" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">本地 RSocket</text>
+<text x="380" y="194" font-size="16" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">本地 RSocket</text>
+<text x="538" y="194" font-size="16" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">本地 RSocket</text>
+
+<rect x="190" y="252" width="380" height="104" rx="12" fill="#D5E8D4" stroke="#82B366" stroke-width="2"/>
+<text x="380" y="296" font-size="28" font-weight="600" fill="#000000" text-anchor="middle">端侧 Broker</text>
+<text x="380" y="328" font-size="20" fill="#333333" text-anchor="middle">端侧系统服务</text>
+
+<line x1="380" y1="356" x2="380" y2="444" stroke="#000000" stroke-width="1.5" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<text x="404" y="406" font-size="22" fill="#000000">RSocket</text>
+
+<rect x="190" y="444" width="380" height="104" rx="12" fill="#D5E8D4" stroke="#82B366" stroke-width="2"/>
+<text x="380" y="488" font-size="28" font-weight="600" fill="#000000" text-anchor="middle">云端 Broker</text>
+<text x="380" y="520" font-size="20" fill="#333333" text-anchor="middle">云端网关服务</text>
+
+<line x1="295" y1="548" x2="150" y2="676" stroke="#000000" stroke-width="1.5" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="380" y1="548" x2="380" y2="676" stroke="#000000" stroke-width="1.5" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<line x1="465" y1="548" x2="610" y2="676" stroke="#000000" stroke-width="1.5" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<text x="222" y="618" font-size="16" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">RSocket</text>
+<text x="380" y="618" font-size="16" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">RSocket</text>
+<text x="538" y="618" font-size="16" fill="#000000" text-anchor="middle" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">RSocket</text>
+
+<rect x="60" y="676" width="180" height="88" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="150" y="712" font-size="24" font-weight="600" fill="#000000" text-anchor="middle">云端服务</text>
+<text x="150" y="742" font-size="18" fill="#333333" text-anchor="middle">云端业务服务</text>
+
+<rect x="290" y="676" width="180" height="88" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="380" y="730" font-size="28" font-weight="600" fill="#000000" text-anchor="middle">……</text>
+
+<rect x="520" y="676" width="180" height="88" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="610" y="712" font-size="24" font-weight="600" fill="#000000" text-anchor="middle">云端服务</text>
+<text x="610" y="742" font-size="18" fill="#333333" text-anchor="middle">云端业务服务</text>
+
+</g>
+</svg>

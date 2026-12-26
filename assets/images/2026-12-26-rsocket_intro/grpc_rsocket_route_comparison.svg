@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="758" viewBox="0 0 1000 758" role="img" aria-labelledby="grpc_rsocket_route_comparison-title grpc_rsocket_route_comparison-desc">
+<title id="grpc_rsocket_route_comparison-title">gRPC 与 RSocket：补充应用语义的两条路线</title>
+<desc id="grpc_rsocket_route_comparison-desc">按能力逐行对比，两列回答同一组问题。gRPC 列顶部另有接口契约框：Protocol Buffers（.proto）。应用语义：调哪个方法——gRPC 写在 URL 路径，RSocket 放在 metadata 的路由标识；消息边界——gRPC 靠 DATA 帧内加长度前缀，RSocket 每帧自带长度字段；成功失败——gRPC 看 trailer 里的 grpc-status，RSocket 用 PAYLOAD 完成标志 / ERROR 帧；取消——gRPC 用 HTTP/2 RST_STREAM，RSocket 用 CANCEL 帧。区别是 gRPC 借用 HTTP/2 帧与字段、双方约定含义，RSocket 协议自己定义帧与字段。分帧与流控：gRPC 由 HTTP/2 提供分帧、多路复用，流控按字节；RSocket 自行分帧、多路复用，流控按消息条数。两者最终都落在 TCP 等可靠传输上。</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#000000"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="758" rx="16" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-weight="500">
+
+<text x="270" y="74" font-size="32" font-weight="600" fill="#000000" text-anchor="middle">gRPC</text>
+<text x="270" y="106" font-size="18" fill="#5A6472" text-anchor="middle">复用 HTTP/2 生态</text>
+
+<text x="730" y="74" font-size="32" font-weight="600" fill="#000000" text-anchor="middle">RSocket</text>
+<text x="730" y="106" font-size="18" fill="#5A6472" text-anchor="middle">自建线上协议</text>
+
+<line x1="60" y1="134" x2="940" y2="134" stroke="#8CA3BF" stroke-width="1.5"/>
+
+<rect x="60" y="164" width="420" height="56" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="270" y="199" font-size="18" fill="#333333" text-anchor="middle">接口契约：Protocol Buffers（.proto）</text>
+
+<line x1="270" y1="220" x2="270" y2="240" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<rect x="60" y="240" width="420" height="220" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="270" y="276" font-size="22" font-weight="600" fill="#000000" text-anchor="middle">应用语义</text>
+<text x="270" y="304" font-size="18" fill="#5A6472" text-anchor="middle">借用 HTTP/2 帧与字段，双方约定含义</text>
+<text x="105" y="344" font-size="18" fill="#333333">调哪个方法</text>
+<text x="215" y="344" font-size="18" fill="#333333">→</text>
+<text x="245" y="344" font-size="18" fill="#333333">URL 路径</text>
+<text x="105" y="372" font-size="18" fill="#333333">消息边界</text>
+<text x="215" y="372" font-size="18" fill="#333333">→</text>
+<text x="245" y="372" font-size="18" fill="#333333">DATA 帧内加长度前缀</text>
+<text x="105" y="400" font-size="18" fill="#333333">成功失败</text>
+<text x="215" y="400" font-size="18" fill="#333333">→</text>
+<text x="245" y="400" font-size="18" fill="#333333">trailer 里的 grpc-status</text>
+<text x="105" y="428" font-size="18" fill="#333333">取消</text>
+<text x="215" y="428" font-size="18" fill="#333333">→</text>
+<text x="245" y="428" font-size="18" fill="#333333">HTTP/2 RST_STREAM</text>
+
+<rect x="520" y="240" width="420" height="220" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="730" y="276" font-size="22" font-weight="600" fill="#000000" text-anchor="middle">应用语义</text>
+<text x="730" y="304" font-size="18" fill="#5A6472" text-anchor="middle">协议自己定义帧与字段</text>
+<text x="536" y="344" font-size="18" fill="#333333">调哪个方法</text>
+<text x="632" y="344" font-size="18" fill="#333333">→</text>
+<text x="656" y="344" font-size="18" fill="#333333">metadata 里的路由标识</text>
+<text x="536" y="372" font-size="18" fill="#333333">消息边界</text>
+<text x="632" y="372" font-size="18" fill="#333333">→</text>
+<text x="656" y="372" font-size="18" fill="#333333">每帧自带长度字段</text>
+<text x="536" y="400" font-size="18" fill="#333333">成功失败</text>
+<text x="632" y="400" font-size="18" fill="#333333">→</text>
+<text x="656" y="400" font-size="18" fill="#333333">PAYLOAD 完成标志 / ERROR 帧</text>
+<text x="536" y="428" font-size="18" fill="#333333">取消</text>
+<text x="632" y="428" font-size="18" fill="#333333">→</text>
+<text x="656" y="428" font-size="18" fill="#333333">CANCEL 帧</text>
+
+<line x1="270" y1="460" x2="270" y2="500" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="730" y1="460" x2="730" y2="500" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<rect x="60" y="500" width="420" height="110" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="270" y="540" font-size="22" font-weight="600" fill="#000000" text-anchor="middle">分帧与流控</text>
+<text x="270" y="584" font-size="18" fill="#333333" text-anchor="middle">分帧、多路复用、流控（按字节）由 HTTP/2 提供</text>
+
+<rect x="520" y="500" width="420" height="110" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="730" y="540" font-size="22" font-weight="600" fill="#000000" text-anchor="middle">分帧与流控</text>
+<text x="730" y="584" font-size="18" fill="#333333" text-anchor="middle">分帧、多路复用、流控（按消息条数）自行实现</text>
+
+<line x1="270" y1="610" x2="270" y2="650" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+<line x1="730" y1="610" x2="730" y2="650" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<rect x="60" y="650" width="880" height="72" rx="12" fill="#D5E8D4" stroke="#82B366" stroke-width="2"/>
+<text x="500" y="695" font-size="26" font-weight="600" fill="#000000" text-anchor="middle">TCP 等可靠传输层</text>
+
+
+</g>
+</svg>

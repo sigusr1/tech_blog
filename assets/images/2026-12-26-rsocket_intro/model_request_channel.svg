@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="768" viewBox="0 0 1000 768" role="img" aria-labelledby="model_request_channel-title model_request_channel-desc">
+<title id="model_request_channel-title">Request-Channel：两个方向各自独立，可随时改订阅条件</title>
+<desc id="model_request_channel-desc">双方以 REQUEST_CHANNEL 建立通道后各自独立发送 PAYLOAD，可推送快照与增量、随时修改订阅条件，任一方向可单独 COMPLETE。</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#000000"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="768" rx="16" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+
+<rect x="100" y="32" width="330" height="84" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="265" y="84" font-size="28" fill="#000000" text-anchor="middle">请求方（requester）</text>
+
+<rect x="570" y="32" width="330" height="84" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="735" y="84" font-size="28" fill="#000000" text-anchor="middle">响应方（responder）</text>
+
+<line x1="265" y1="116" x2="265" y2="668" stroke="#000000" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.3"/>
+<line x1="735" y1="116" x2="735" y2="668" stroke="#000000" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.3"/>
+
+<text x="46" y="176" font-size="20" fill="#000000">① 订阅</text>
+<text x="500" y="168" font-size="22" fill="#000000" text-anchor="middle">REQUEST_CHANNEL（订阅条件）</text>
+<line x1="265" y1="184" x2="735" y2="184" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<text x="46" y="288" font-size="20" fill="#000000">② 发送快照</text>
+<text x="500" y="256" font-size="22" fill="#000000" text-anchor="middle">PAYLOAD（NEXT）snapshot</text>
+<line x1="735" y1="272" x2="265" y2="272" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="500" y="344" font-size="22" fill="#000000" text-anchor="middle">PAYLOAD（NEXT）snapshot</text>
+<line x1="735" y1="360" x2="265" y2="360" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<text x="46" y="420" font-size="20" fill="#000000">③ 增量</text>
+<text x="500" y="404" font-size="20" fill="#333333" text-anchor="middle">…状态有变化时，只推 delta…</text>
+<text x="500" y="448" font-size="22" fill="#000000" text-anchor="middle">PAYLOAD（NEXT）delta</text>
+<line x1="735" y1="464" x2="265" y2="464" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<text x="46" y="552" font-size="20" fill="#000000">④ 随时改条件</text>
+<text x="500" y="536" font-size="22" fill="#000000" text-anchor="middle">PAYLOAD（NEXT）新增/删除订阅条件</text>
+<line x1="265" y1="552" x2="735" y2="552" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="500" y="596" font-size="20" fill="#333333" text-anchor="middle">两个方向各自独立，互不等待</text>
+
+<text x="500" y="640" font-size="22" fill="#000000" text-anchor="middle">PAYLOAD（COMPLETE）任一方向结束</text>
+<line x1="735" y1="656" x2="265" y2="656" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<rect x="372" y="684" width="256" height="56" rx="8" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="500" y="720" font-size="22" fill="#000000" text-anchor="middle">N 请求 ↔ N 响应</text>
+
+</g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="576" viewBox="0 0 1000 576" role="img" aria-labelledby="server_initiated_request_response-title server_initiated_request_response-desc">
+<title id="server_initiated_request_response-title">Server 在 Client 建立的连接上发起 Request-Response</title>
+<desc id="server_initiated_request_response-desc">Client 发起传输连接，连接建立后发送 SETUP。Server 在同一条连接上主动发起 REQUEST_RESPONSE，Client 回一条 PAYLOAD。调用结束后，连接仍可承载其他调用。</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#000000"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="576" rx="16" fill="#FFFFFF"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
+
+<rect x="100" y="32" width="330" height="84" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="265" y="84" font-size="28" fill="#000000" text-anchor="middle">Client</text>
+
+<rect x="570" y="32" width="330" height="84" rx="12" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="2"/>
+<text x="735" y="84" font-size="28" fill="#000000" text-anchor="middle">Server</text>
+
+<line x1="265" y1="116" x2="265" y2="476" stroke="#000000" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.3"/>
+<line x1="735" y1="116" x2="735" y2="476" stroke="#000000" stroke-width="1.5" stroke-dasharray="8 8" opacity="0.3"/>
+
+<text x="500" y="168" font-size="22" fill="#000000" text-anchor="middle">发起传输连接（如 TCP，握手省略）</text>
+<line x1="265" y1="184" x2="735" y2="184" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<text x="500" y="256" font-size="22" fill="#000000" text-anchor="middle">SETUP</text>
+<line x1="265" y1="272" x2="735" y2="272" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<text x="500" y="344" font-size="22" fill="#000000" text-anchor="middle">REQUEST_RESPONSE（1 条 payload）</text>
+<line x1="735" y1="360" x2="265" y2="360" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<text x="500" y="432" font-size="22" fill="#000000" text-anchor="middle">PAYLOAD（NEXT | COMPLETE）</text>
+<line x1="265" y1="448" x2="735" y2="448" stroke="#000000" stroke-width="1.5" marker-end="url(#ah)"/>
+
+<rect x="260" y="492" width="480" height="56" rx="8" fill="#FFE6CC" stroke="#D79B00" stroke-width="2"/>
+<text x="500" y="528" font-size="22" fill="#000000" text-anchor="middle">调用结束，连接仍可承载其他调用</text>
+
+</g>
+</svg>
